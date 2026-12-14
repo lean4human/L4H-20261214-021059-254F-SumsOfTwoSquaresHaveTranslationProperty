@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021059-254F-SumsOfTwoSquaresHaveTranslationProperty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "239fc668a82a369cefd63e74b047fb37780e26a84f5e22d46dbe510903dbdd3c",
+      "source": {
+        "revision": "e8727764fef6f79de37950b48f3818382589e9f7",
+        "path": "README.md",
+        "sha256": "8347ec6872ebbd7d0b7024d28cddde702e53ba9aecb1cf12025517f7062093f0",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 69, Translation Properties, item 5, second paragraph, the sentence about sums of two squares.",
+        "prior_credit": "Yu Leon Liu proved a superpolynomial lower bound for any admissible shift in May 2026. The existence question remains open in the located sources."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the set of positive integers expressible as $x^2+y^2$ with $x,y\\in\\mathbb Z_{\\ge 0}$ have the translation property?",
+          "title": "Erdős’s translation question for sums of two squares",
+          "value": "The target asks whether every finite initial membership pattern recurs later in the sums-of-two-squares set. The membership equivalence includes both representable and nonrepresentable integers."
+        },
+        "zh": {
+          "statement": "可以写成 $x^2+y^2$ 的正整数所成的集合是否具有平移性质？其中 $x,y\\in\\mathbb Z_{\\ge 0}$。",
+          "title": "埃尔德什关于两平方和数集的平移问题",
+          "value": "该目标检验两平方和数集的任意有限初段是否会在后面重现。成员资格的等价式同时覆盖可表示和不可表示的整数。"
+        }
+      }
+    }
+  }
 }
