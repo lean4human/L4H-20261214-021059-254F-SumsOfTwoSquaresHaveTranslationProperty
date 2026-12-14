@@ -1,3 +1,22 @@
+# Erdős’s translation question for sums of two squares
+
+## Original statement
+
+Does the set of positive integers expressible as $x^2+y^2$ with $x,y\in\mathbb Z_{\ge 0}$ have the translation property?
+
+## Source or original work
+
+Paul Erdős, Some Unconventional Problems in Number Theory (1979), printed p. 69, Translation Properties, item 5. Question about sums of two squares.
+
+## Definitions and assumptions
+
+A set $A$ of positive integers has the translation property if for every positive integer $n$ there exists an integer $t\ge 1$ such that
+$$
+a\in A \iff a+t\in A \qquad (1\le a\le n).
+$$
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
