@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The representation 1 = 1² + 0² includes the first possible input. The identity 0 = 0² + 0² has no effect because neither membership test is made at zero.",
+      "clause": "en-sums-of-two-squares",
+      "conclusion": "The two existential statements test membership at a and at its translate a + t. Their biconditional is the membership relation in the manuscript.",
+      "definitions": "A positive integer is in the set exactly when it is a sum of two squares. If the squares are taken over the integers, taking absolute values gives the same representations over the naturals.",
+      "dependencies": "The two predicates use natural-number equality, addition and squaring. Equivalence with integer square bases follows from squaring absolute values.",
+      "hypotheses": "The surrounding bounds give a ≥ 1 and t > 0, so both a and a + t lie in the positive domain of the English set. The square bases may be zero.",
+      "nonvacuity": "At n = 3 the tested set contains 1 and 2 and omits 3. The squares at most 3 are 0 and 1, so this prefix already tests both membership values.",
+      "quantifiers": "Each side has its own existential pair of natural numbers. Which pair witnesses membership can depend on the tested value, on a, and on the chosen shift.",
+      "scope_and_credit": "The represented set is the one in Erdős’s sums-of-two-squares sentence in item 5. Liu’s Theorem 2 uses this same set when imposing a necessary size bound on any shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source starts with positive n. The upstream declaration also quantifies over n = 0, where t = 1 meets positivity and there is no a satisfying the interval bounds.",
+      "clause": "en-positive-length-and-shift",
+      "conclusion": "For every eligible n the proposition requires a positive witness t and the membership equivalence at every a from 1 to n. It imposes no common witness across different lengths.",
+      "definitions": "A prefix has length n and begins at 1. An integral shift satisfying t ≥ 1 is exactly a natural number satisfying 0 < t.",
+      "dependencies": "The matching of t ≥ 1 with 0 < t uses discreteness of the natural numbers. No restriction from the neighboring discussion of sieve methods enters these binders.",
+      "hypotheses": "The condition 1 ≤ n guards the whole assertion for the prefix. The positivity of t is a conjunct that the witness must satisfy, and the bounds on a are tested for that witness.",
+      "nonvacuity": "The choice t = 0 would repeat every prefix by reflexivity and is excluded. At length one t = 1 really works because both 1 and 2 are representable.",
+      "quantifiers": "The binder for n is outside the existential for t. The universal binder for a comes inside that existential, so the single chosen shift works simultaneously for the entire prefix.",
+      "scope_and_credit": "This is the existence question in the first bullet of E675 and item 5 of Erdős’s article. A lower bound on already admissible t supplies no witness for the existential binder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the point a = 1 is included by both bounds. At n = 3 the endpoint a = 3 is also tested, and a = 4 adds no requirement.",
+      "clause": "en-membership-equivalence",
+      "conclusion": "The full membership pattern of the prefix from 1 through n must occur at the translated positions from 1 + t through n + t.",
+      "definitions": "The left condition is that a is representable and the right condition is that a + t is representable. A failed representation on either side is also constrained by the equivalence.",
+      "dependencies": "Lean’s biconditional relates propositions over natural numbers. Both directions read directly as set membership implications after expanding the two existential predicates.",
+      "hypotheses": "The two implications guarding a specify the closed interval. The translated value is positive and can lie beyond n, since the target applies the upper bound to a alone.",
+      "nonvacuity": "With n = 3 and t = 2, a = 3 is absent while a + t = 5 is present. A shift can fail because of a newly present member, which the reverse implication detects.",
+      "quantifiers": "For every individual a in the closed prefix, the same shift is used in both directions of the equivalence. Each implication has its own possible witnesses for the square sum.",
+      "scope_and_credit": "The if and only if is explicit in the definition on printed page 69 and in Bloom’s first bullet. Liu uses that equivalence as the premise in his bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一可以写作一的平方加零的平方，因此中文和 Lean 都包含一。虽然两个零也能表示零，区间的正性使零不进入任何一侧的测试。",
+      "clause": "zh-sums-of-two-squares",
+      "conclusion": "左右两个等式分别刻画原位置与位移后的位置是否属于两平方和数集。两边的存在命题通过双条件相连。",
+      "definitions": "中文的非负整数底数与 Lean 的自然数底数逐一对应。若从整数平方读原文，取绝对值保留平方，因此两种记法给出相同的正整数集合。",
+      "dependencies": "成员判定直接展开为自然数平方和等式。此处的原文对应只需整数平方取绝对值的恒等式，无需素因子判据。",
+      "hypotheses": "被比较的原位置至少为一，正位移保证位移后的位置也为正。底数只要求非负，允许一项平方为零。",
+      "nonvacuity": "二可以写作两个一的平方之和，而三不能用不超过三的平方零与一拼出。该定义在很短的初段就会区分成员与非成员。",
+      "quantifiers": "两个存在量词组各自绑定自然数平方底数。原位置和位移后的位置可以使用不同的一对底数，每个位置的见证也可随被检验的整数变化。",
+      "scope_and_credit": "此处翻译的是 Erdős 第五项第二段的两平方和提问。后文关于无平方因子数的下界和素数划分分别处理其他对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度一必须检查第一个成员。固定上游也问长度零，该情形没有可被测试的位置，可用正位移一，所以写成只要求正长度仍然等价。",
+      "clause": "zh-positive-length-and-shift",
+      "conclusion": "在每个正长度上都要给出一个可用位移。随着初段加长可以选择新的位移，命题本身未对位移大小另设上界。",
+      "definitions": "初段从一到给定的长度。中文整数平移量的下界为一，因整数离散性与 Lean 的正自然数平移量同义。",
+      "dependencies": "自然数上的严格正性与至少为一等价，对长度零的处理也只用自然数顺序。这些辨析均可在固定声明的定义中逐项对应。",
+      "hypotheses": "长度的正性是外层蕴含的前提。位移的正性属于存在结论，区间两端的约束是在选择位移后施加给位置的条件。",
+      "nonvacuity": "正性排除了恒等位移。给长度一选位移一时，一与二都可表示。只知道这个见证仍无法覆盖任何任意指定的更长初段。",
+      "quantifiers": "每个正长度先由外层全称量词给定，再为该长度选择一个正平移量。对位置的全称量词在见证之内，所有位置共用该平移量。",
+      "scope_and_credit": "中文量词保留了 Erdős 对每个初段的存在性问题。Liu 定理二中的充分大长度与正指数是下界的适用条件，未加入本站目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "区间从一开始并包含长度端点。长度三、位移十六时，端点三与平移到的十九都不可表示，体现端点上的非成员条件。",
+      "clause": "zh-membership-equivalence",
+      "conclusion": "原有成员保持为成员，原有非成员保持为非成员。两者合在一起即为完整初段的重现。",
+      "definitions": "双向成员关系表示原位置与平移后位置的可表示性相同。两处都可表示或两处都不可表示时，这个位置才通过检查。",
+      "dependencies": "公式里的成员符号在 Lean 中由局部平方和存在式替代。括号内两个非严格不等式分别对应自然数的两个蕴含前提。",
+      "hypotheses": "边界限制作用于原位置。右侧只要求比较同一个原位置加上该位移后的成员资格，右侧值不必落在原初段。",
+      "nonvacuity": "在长度三取位移一时，位置二可表示而像三不可表示。取位移二时位置三不可表示而像五可表示。两个方向都能筛除具体候选。",
+      "quantifiers": "一个给定的正位移下，要逐一覆盖前段所有整数位置。区间中的每个位置检查两个方向，平方底数的局部见证各自选取。",
+      "scope_and_credit": "原文的双条件要求重现整段，Bloom 正文也明确给出闭区间。否证须在某个正长度排除全部正位移，单次候选失败只说明该候选失效。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc165b08fdc9318ccad03b7f6ea9de0d6264fd58d7259bb6fd1b9578d6760731",
+  "repository": "lean4human/L4H-20261214-021059-254F-SumsOfTwoSquaresHaveTranslationProperty",
+  "reviewer_operation": "site-review-kBt5lA5D5JE4QpGn8VPToxTJU0YIOs-AXlsnRlIj0wY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1979 年 3 月 Mathematics Magazine 固定扫描第 3 页的第五项第二段原句是 “I do not know if the integers which are sums of two squares have the translation property.” 同项第一段定义对每个长度用一个正位移保持从一到该长度的双向成员关系。Bloom E675 第一项和 Liu 的定义 1 均明确给出含端点的闭区间。冻结稿英中各自同时包含该问题和定义。Lean 按先长度、再位移、再位置的顺序完整展开，在两侧分别存在量化两个自然数底数。整数平方可由绝对值替换，自然数的零不会被用作任何成员测试的位置。上游对长度零的要求由位移一直接满足。证明目标可回答完整的肯定方向。证明目标的否定可给出一个长度并排除全部正位移，完整回答否定方向。原文没有要求确定最小位移或增长阶。Liu 定理 2 只给出必要下界，注记 3 确认存在性未由该定理解决。固定上游首问的正文为 sorry。站内的 proved 或 disproved 须由同一目标的正式证明回执产生。",
+  "source_digest": "af297977e3f4203e2d7eaa61e4d67ca922670a362adc0d135d4b79c5164575d7",
+  "target_id": "proposition"
+}
