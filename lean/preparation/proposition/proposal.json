@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the set of positive integers expressible as $x^2+y^2$ with $x,y\\in\\mathbb Z_{\\ge 0}$ have the translation property?",
+      "id": "en-sums-of-two-squares",
+      "lean_fragment": "((∃ x y : ℕ, a = x ^ 2 + y ^ 2) ↔\n        (∃ x y : ℕ, a + t = x ^ 2 + y ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $n$ there exists an integer $t\\ge 1$",
+      "id": "en-positive-length-and-shift",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n  ∃ t : ℕ, 0 < t ∧\n    ∀ a : ℕ, 1 ≤ a → a ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a\\in A \\iff a+t\\in A \\qquad (1\\le a\\le n).",
+      "id": "en-membership-equivalence",
+      "lean_fragment": "∀ a : ℕ, 1 ≤ a → a ≤ n →\n      ((∃ x y : ℕ, a = x ^ 2 + y ^ 2) ↔\n        (∃ x y : ℕ, a + t = x ^ 2 + y ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "可以写成 $x^2+y^2$ 的正整数所成的集合是否具有平移性质？其中 $x,y\\in\\mathbb Z_{\\ge 0}$。",
+      "id": "zh-sums-of-two-squares",
+      "lean_fragment": "((∃ x y : ℕ, a = x ^ 2 + y ^ 2) ↔\n        (∃ x y : ℕ, a + t = x ^ 2 + y ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，都存在整数 $t\\ge 1$",
+      "id": "zh-positive-length-and-shift",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n  ∃ t : ℕ, 0 < t ∧\n    ∀ a : ℕ, 1 ≤ a → a ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a\\in A \\iff a+t\\in A \\qquad (1\\le a\\le n),",
+      "id": "zh-membership-equivalence",
+      "lean_fragment": "∀ a : ℕ, 1 ≤ a → a ≤ n →\n      ((∃ x y : ℕ, a = x ^ 2 + y ^ 2) ↔\n        (∃ x y : ℕ, a + t = x ^ 2 + y ^ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e69b745bdfb57961cd040a23fa9c9efa8546db60",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement makes the positive prefix length, the shared positive shift, and both membership tests explicit. A proof establishes recurrence for every prefix. A disproof establishes that some prefix has no positive recurrence shift.",
+      "credit": "Paul Erdős posed this question in the Mathematics Magazine article published in March 1979. Yu Leon Liu proved a superpolynomial lower bound on admissible shifts in his May 2026 note. The existence question remains open in the audited sources.",
+      "motivation": "Ask whether the complete membership pattern of every initial segment of the sums-of-two-squares set occurs again at a positive shift, including positions that are not sums of two squares.",
+      "statement": "Does the set of positive integers expressible as $x^2+y^2$ with $x,y\\in\\mathbb Z_{\\ge 0}$ have the translation property?",
+      "title": "Erdős’s translation question for sums of two squares"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题写明初段长度和位移均为正，整段共用同一个位移，每个位置检查双向成员关系。证明给出每段都有位移的论证。否证说明有一段没有任何合格的正位移。",
+      "credit": "保罗·埃尔德什在一九七九年三月发表的数学杂志论文中提出此问。Yu Leon Liu 在二零二六年五月的笔记中证明了合格平移量的超多项式下界。已核对文献仍将存在性列为开放问题。",
+      "motivation": "询问两平方和数集的每个有限初段能否整体向后重现。重现时，可表示和不可表示的位置都要保留。",
+      "statement": "可以写成 $x^2+y^2$ 的正整数所成的集合是否具有平移性质？其中 $x,y\\in\\mathbb Z_{\\ge 0}$。",
+      "title": "埃尔德什关于两平方和数集的平移问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-021059-254F-SumsOfTwoSquaresHaveTranslationProperty",
+  "review_scope": {
+    "boundary_cases": "闭区间检查一和 n。长度一可用正位移一，因为一与二都在集合中。长度零如按上游保留，可取位移一且区间为空。t=0 排除，a+t 可以大于 n。",
+    "correspondence": {
+      "conclusion": "每个正长度存在一个对该初段每个位置都有效的正位移。正向证明回答是。否证等价于存在某个正长度，使每个正位移都在至少一个区间位置改变成员资格。",
+      "correspondence": "英文和中文题面与冻结 Lean 都以同一表示式定义成员并检查两侧。自然数底数可覆盖整数底数的全部平方。把固定上游的平移定义展开后，唯一表面差异是长度零的空区间和集合可能含零，二者均不影响结论。",
+      "definitions": "集合成员是能表示成两个非负整数平方之和的正整数。对一个长度，合格位移是使整个闭初段的成员资格逐点双向保持的正整数。",
+      "hypotheses": "初段长度、原位置与位移都从自然数取值。长度至少为一，位移严格为正，原位置介于一和长度之间，含两端。平方底数含零。原文前述筛法的假设属于别的集合。",
+      "reviewer": "site-review-kBt5lA5D5JE4QpGn8VPToxTJU0YIOs-AXlsnRlIj0wY",
+      "scope": "范围是 E675 首问。Liu 的结果是对任何合格位移的充分大长度下界。素数分割、无平方因子数及其最小位移增长是相邻子问。",
+      "source_statement": "Paul Erdős 的 Mathematics Magazine 第 52 卷第 2 期 1979 年 3 月版本，印刷页 69，PDF 第 3 页，Translation Properties 第 5 项第二段的两平方和问句。第一段给出平移性质定义。"
+    },
+    "dependencies": "Target.lean 导入 Mathlib，并以自然数、顺序、运算和逻辑连接词定义闭合 Prop。外部 Formal Conjectures 的定义用于文本对照。站内编译和目标登记由正式题仓流程验收。",
+    "domains": "n、t、a 在 Lean 中是自然数并受正性约束。每侧的 x、y 是自然数，可以取零。a+t 仍为正，两侧成员定义适用于相同集合。",
+    "nonvacuity": "长度三的成员模式为是、是、否。位移一会使二映到三而失效，位移二会使三映到五而失效。位移十六把一、二、三映到十七、十八、十九，并保留该模式。有限实例只检验特定长度。",
+    "preparer": "site-publication-e69b745bdfb57961cd040a23fa9c9efa8546db60",
+    "reviewer": "site-review-kBt5lA5D5JE4QpGn8VPToxTJU0YIOs-AXlsnRlIj0wY",
+    "source_sha256": "af297977e3f4203e2d7eaa61e4d67ca922670a362adc0d135d4b79c5164575d7",
+    "target_digest": "239fc668a82a369cefd63e74b047fb37780e26a84f5e22d46dbe510903dbdd3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 69, Translation Properties, item 5, second paragraph, the sentence about sums of two squares.",
+    "path": "README.md",
+    "prior_credit": "Yu Leon Liu proved a superpolynomial lower bound for any admissible shift in May 2026. The existence question remains open in the located sources.",
+    "revision": "e69b745bdfb57961cd040a23fa9c9efa8546db60",
+    "sha256": "af297977e3f4203e2d7eaa61e4d67ca922670a362adc0d135d4b79c5164575d7"
+  },
+  "source_digest": "af297977e3f4203e2d7eaa61e4d67ca922670a362adc0d135d4b79c5164575d7",
+  "sources": {
+    "README.md": {
+      "sha256": "af297977e3f4203e2d7eaa61e4d67ca922670a362adc0d135d4b79c5164575d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 1 ≤ n →\n  ∃ t : ℕ, 0 < t ∧\n    ∀ a : ℕ, 1 ≤ a → a ≤ n →\n      ((∃ x y : ℕ, a = x ^ 2 + y ^ 2) ↔\n        (∃ x y : ℕ, a + t = x ^ 2 + y ^ 2))\n)\n",
+    "state": "preparing",
+    "target_digest": "239fc668a82a369cefd63e74b047fb37780e26a84f5e22d46dbe510903dbdd3c"
+  },
+  "target_id": "proposition"
+}
