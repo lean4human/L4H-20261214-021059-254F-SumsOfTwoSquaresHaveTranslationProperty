@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "239fc668a82a369cefd63e74b047fb37780e26a84f5e22d46dbe510903dbdd3c",
-      "source": {
-        "revision": "e69b745bdfb57961cd040a23fa9c9efa8546db60",
-        "path": "README.md",
-        "sha256": "af297977e3f4203e2d7eaa61e4d67ca922670a362adc0d135d4b79c5164575d7",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 69, Translation Properties, item 5, second paragraph, the sentence about sums of two squares.",
-        "prior_credit": "Yu Leon Liu proved a superpolynomial lower bound for any admissible shift in May 2026. The existence question remains open in the located sources."
-      },
       "reading": {
         "en": {
           "statement": "Does the set of positive integers expressible as $x^2+y^2$ with $x,y\\in\\mathbb Z_{\\ge 0}$ have the translation property?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于两平方和数集的平移问题",
           "value": "该目标检验两平方和数集的任意有限初段是否会在后面重现。成员资格的等价式同时覆盖可表示和不可表示的整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "闭区间检查一和 n。长度一可用正位移一，因为一与二都在集合中。长度零如按上游保留，可取位移一且区间为空。t=0 排除，a+t 可以大于 n。",
+        "correspondence": {
+          "conclusion": "每个正长度存在一个对该初段每个位置都有效的正位移。正向证明回答是。否证等价于存在某个正长度，使每个正位移都在至少一个区间位置改变成员资格。",
+          "correspondence": "英文和中文题面与冻结 Lean 都以同一表示式定义成员并检查两侧。自然数底数可覆盖整数底数的全部平方。把固定上游的平移定义展开后，唯一表面差异是长度零的空区间和集合可能含零，二者均不影响结论。",
+          "definitions": "集合成员是能表示成两个非负整数平方之和的正整数。对一个长度，合格位移是使整个闭初段的成员资格逐点双向保持的正整数。",
+          "hypotheses": "初段长度、原位置与位移都从自然数取值。长度至少为一，位移严格为正，原位置介于一和长度之间，含两端。平方底数含零。原文前述筛法的假设属于别的集合。",
+          "reviewer": "site-review-kBt5lA5D5JE4QpGn8VPToxTJU0YIOs-AXlsnRlIj0wY",
+          "scope": "范围是 E675 首问。Liu 的结果是对任何合格位移的充分大长度下界。素数分割、无平方因子数及其最小位移增长是相邻子问。",
+          "source_statement": "Paul Erdős 的 Mathematics Magazine 第 52 卷第 2 期 1979 年 3 月版本，印刷页 69，PDF 第 3 页，Translation Properties 第 5 项第二段的两平方和问句。第一段给出平移性质定义。"
+        },
+        "dependencies": "Target.lean 导入 Mathlib，并以自然数、顺序、运算和逻辑连接词定义闭合 Prop。外部 Formal Conjectures 的定义用于文本对照。站内编译和目标登记由正式题仓流程验收。",
+        "domains": "n、t、a 在 Lean 中是自然数并受正性约束。每侧的 x、y 是自然数，可以取零。a+t 仍为正，两侧成员定义适用于相同集合。",
+        "evidence": {
+          "audit_sha256": "0076c54f0ded8ea18b1bc6be90cbfcb19c434aecbe84924fd2792f8e754ecc58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc165b08fdc9318ccad03b7f6ea9de0d6264fd58d7259bb6fd1b9578d6760731"
+        },
+        "nonvacuity": "长度三的成员模式为是、是、否。位移一会使二映到三而失效，位移二会使三映到五而失效。位移十六把一、二、三映到十七、十八、十九，并保留该模式。有限实例只检验特定长度。",
+        "preparer": "site-publication-e69b745bdfb57961cd040a23fa9c9efa8546db60",
+        "reviewer": "site-review-kBt5lA5D5JE4QpGn8VPToxTJU0YIOs-AXlsnRlIj0wY",
+        "source_sha256": "af297977e3f4203e2d7eaa61e4d67ca922670a362adc0d135d4b79c5164575d7",
+        "target_digest": "239fc668a82a369cefd63e74b047fb37780e26a84f5e22d46dbe510903dbdd3c"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 69, Translation Properties, item 5, second paragraph, the sentence about sums of two squares.",
+        "path": "README.md",
+        "prior_credit": "Yu Leon Liu proved a superpolynomial lower bound for any admissible shift in May 2026. The existence question remains open in the located sources.",
+        "revision": "e69b745bdfb57961cd040a23fa9c9efa8546db60",
+        "sha256": "af297977e3f4203e2d7eaa61e4d67ca922670a362adc0d135d4b79c5164575d7"
+      },
+      "state": "ready",
+      "target_digest": "239fc668a82a369cefd63e74b047fb37780e26a84f5e22d46dbe510903dbdd3c"
     }
   }
 }
